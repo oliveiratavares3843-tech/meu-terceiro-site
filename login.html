@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portal Interativo - Login</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --primary-color: #2b5876;
+            --secondary-color: #4e4376;
+        }
+        body {
+            background: linear-gradient(to bottom right, var(--primary-color), var(--secondary-color));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .navbar {
+            background: rgba(0, 0, 0, 0.2) !important;
+            backdrop-filter: blur(10px);
+        }
+        .login-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        footer {
+            background-color: rgba(0, 0, 0, 0.4);
+            color: rgba(255,255,255,0.7);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <nav class="navbar navbar-expand-lg navbar-dark w-100">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-solid fa-laptop-code me-2"></i>PortalIA</a>
+            <div class="ms-auto">
+                <a class="btn btn-outline-light btn-sm px-3" href="index.html"><i class="fa-solid fa-arrow-left me-1"></i> Voltar à Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="container my-auto">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card login-card p-4 bg-white">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fa-solid fa-circle-user fa-4x text-secondary mb-2"></i>
+                            <h3 class="fw-bold text-dark">Área Restrita</h3>
+                            <p class="text-muted small">Insira suas credenciais para autenticação</p>
+                        </div>
+
+                        <!-- Alertas Dinâmicos -->
+                        <div id="feedback-message" class="alert d-none" role="alert"></div>
+
+                        <!-- FORMULÁRIO -->
+                        <form id="loginForm" novalidate>
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold text-muted">E-mail corporativo</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa-solid fa-envelope text-secondary"></i></span>
+                                    <input type="email" class="form-control" id="email" placeholder="nome@empresa.com" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="password" class="form-label fw-semibold text-muted">Senha de Acesso</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa-solid fa-lock text-secondary"></i></span>
+                                    <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg fw-bold" style="background: var(--primary-color); border:none;">
+                                    Acessar Sistema
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="py-3 text-center w-100">
+        <p class="mb-0 small">&copy; 2026 PortalIA. Conexão Segura SSL.</p>
+    </footer>
+
+    <!-- jQuery e Bootstrap JS -->
+    <script src="https://jsdelivr.net"></script>
+    <script src="https://jquery.com"></script>
+    <script>
+        $(document).ready(function() {
+            $("#loginForm").submit(function(event) {
+                event.preventDefault();
+                let email = $("#email").val().trim();
+                let password = $("#password").val().trim();
+                let $feedback = $("#feedback-message");
+
+                $feedback.addClass("d-none").removeClass("alert-danger alert-success");
+
+                if (email === "" || password === "") {
+                    $feedback.removeClass("d-none").addClass("alert-danger")
+                             .html("<i class='fa-solid fa-triangle-exclamation me-2'></i> Por favor, preencha todos os campos obrigatórios.");
+                    return;
+                }
+
+                if (!email.includes("@") || !email.includes(".")) {
+                    $feedback.removeClass("d-none").addClass("alert-danger")
+                             .html("<i class='fa-solid fa-circle-xmark me-2'></i> O e-mail informado não é válido.");
+                    return;
+                }
+
+                $feedback.removeClass("d-none").addClass("alert-success")
+                         .html("<i class='fa-solid fa-circle-check me-2'></i> Autenticação realizada! Redirecionando...");
+                
+                $("button[type='submit']").attr("disabled", true).text("Carregando...");
+
+                setTimeout(function() {
+                    window.location.href = "index.html";
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
