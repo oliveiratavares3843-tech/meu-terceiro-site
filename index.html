@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portal Interativo - Home</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --primary-color: #2b5876;
+            --secondary-color: #4e4376;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+        }
+        .card-destaque {
+            transition: transform 0.3s;
+        }
+        .card-destaque:hover {
+            transform: translateY(-10px);
+        }
+        .galeria-img {
+            cursor: pointer;
+            transition: opacity 0.3s;
+            height: 200px;
+            object-fit: cover;
+        }
+        .galeria-img:hover {
+            opacity: 0.8;
+        }
+        footer {
+            background-color: #212529;
+            color: #fff;
+        }
+        @media (max-width: 768px) {
+            .carousel-item img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-laptop-code me-2"></i>PortalIA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#destaques">Destaques</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#novidades">Novidades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-warning text-dark fw-bold px-4" href="login.html">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BANNER (CARROSSEL) -->
+    <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="4000">
+                <img src="https://unsplash.com" class="d-block w-100" alt="Tecnologia">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>Inovação Tecnológica</h5>
+                    <p>Descubra o futuro do desenvolvimento web e inteligência artificial.</p>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+                <img src="https://unsplash.com" class="d-block w-100" alt="Conectividade">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>Conexões Globais</h5>
+                    <p>Sistemas responsivos que integram soluções ao redor do mundo.</p>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+                <img src="https://unsplash.com" class="d-block w-100" alt="Design">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>Design Inteligente</h5>
+                    <p>Interfaces projetadas para entregar a melhor experiência de usuário.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- SEÇÃO DE DESTAQUES -->
+    <section id="destaques" class="container my-5 py-4">
+        <h2 class="text-center mb-5 fw-bold text-secondary">Nossos Serviços em Destaque</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm card-destaque">
+                    <div class="card-body text-center p-4">
+                        <i class="fa-solid fa-code fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title fw-bold">Desenvolvimento Clean</h5>
+                        <p class="card-text text-muted">Códigos limpos estruturados rigorosamente em HTML5 e CSS3 moderno.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm card-destaque">
+                    <div class="card-body text-center p-4">
+                        <i class="fa-solid fa-mobile-screen-button fa-3x text-success mb-3"></i>
+                        <h5 class="card-title fw-bold">100% Responsivo</h5>
+                        <p class="card-text text-muted">Ajuste automático impecável para desktops, tablets e smartphones.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm card-destaque">
+                    <div class="card-body text-center p-4">
+                        <i class="fa-solid fa-bolt fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title fw-bold">Dinamismo Avançado</h5>
+                        <p class="card-text text-muted">Interações em tempo real utilizando poder combinado de JavaScript e jQuery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE NOVIDADES (INTERATIVA) -->
+    <section id="novidades" class="bg-light py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold text-secondary">Últimas Novidades</h2>
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <img src="https://unsplash.com" class="img-fluid rounded shadow" alt="Novidades">
+                </div>
+                <div class="col-lg-6">
+                    <span class="badge bg-danger mb-2 px-3 py-2">NOVO</span>
+                    <h3 class="fw-bold">Lançamento do Ecossistema Web 4.0</h3>
+                    <p class="text-muted">Acabamos de implementar nossa nova camada estrutural focada em performance nativa. Usuários agora contam com carregamentos assíncronos mais rápidos, menor consumo de dados e componentes reativos.</p>
+                    <button class="btn btn-outline-primary id-like-btn">
+                        <i class="fa-regular fa-thumbs-up me-2"></i>Curtir Artigo (<span id="like-count">124</span>)
+                    </button>
+                    <div id="live-alert" class="mt-3 d-none alert alert-success py-2">Obrigado pela sua interação!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE GALERIA -->
+    <section id="galeria" class="container my-5 py-4">
+        <h2 class="text-center mb-5 fw-bold text-secondary">Galeria de Projetos</h2>
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <img src="https://unsplash.com" class="img-fluid rounded galeria-img w-100" alt="Projeto 1">
+            </div>
+            <div class="col-6 col-md-3">
+                <img src="https://unsplash.com" class="img-fluid rounded galeria-img w-100" alt="Projeto 2">
+            </div>
+            <div class="col-6 col-md-3">
+                <img src="https://unsplash.com" class="img-fluid rounded galeria-img w-100" alt="Projeto 3">
+            </div>
+            <div class="col-6 col-md-3">
+                <img src="https://unsplash.com" class="img-fluid rounded galeria-img w-100" alt="Projeto 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <div class="mb-3">
+                <a href="#" class="text-white mx-2"><i class="fa-brands fa-facebook fa-lg"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fa-brands fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fa-brands fa-linkedin fa-lg"></i></a>
+            </div>
+            <p class="mb-0 small">&copy; 2026 PortalIA. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
